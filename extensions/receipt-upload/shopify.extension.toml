@@ -1,0 +1,19 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "Receipt upload"
+description = "Customer uploads an FPS/PayMe payment receipt after checkout"
+handle = "receipt-upload"
+type = "ui_extension"
+uid = "f6e231ef-995a-4a71-9ffc-a5628497b211"
+
+  [extensions.capabilities]
+  api_access = true
+  network_access = true
+
+  # Primary upload surface: Thank you page supports DropZone and has a completed order id.
+  # Order status (customer-account.*) needs a separate Customer Account UI extension —
+  # see README / architecture note.
+  [[extensions.targeting]]
+  module = "./src/ThankYou.jsx"
+  target = "purchase.thank-you.block.render"
