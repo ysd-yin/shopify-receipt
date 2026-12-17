@@ -11,10 +11,10 @@ This is **not** a Shopify Payments App. Arbitrary apps cannot inject a full cust
 | Piece | Path |
 | --- | --- |
 | React Router Shopify app template | `app/`, `shopify.app.toml`, `prisma/` |
-| Admin page: Receipt verifications | `app/routes/app.receipt-verifications.tsx` |
+| Admin page: Receipt verifications | `app/routes/app.receipt-verifications.jsx` |
 | Thank you UI extension (DropZone upload) | `extensions/receipt-upload/` |
-| Upload API stub | `app/routes/api.receipt-upload.tsx` |
-| Order webhooks | `app/routes/webhooks.orders.create.tsx`, `webhooks.orders.paid.tsx` |
+| Upload API stub | `app/routes/api.receipt-upload.jsx` |
+| Order webhooks | `app/routes/webhooks.orders.create.jsx`, `webhooks.orders.paid.jsx` |
 | Scopes + webhook subscriptions | `shopify.app.toml` |
 
 Base template: [Shopify/shopify-app-template-react-router](https://github.com/Shopify/shopify-app-template-react-router) (current Remix successor).  
@@ -86,7 +86,7 @@ orders/paid webhook ──► sync status
 
 ```bash
 npm run dev          # shopify app dev
-npm run typecheck
+npm run lint
 npm run setup        # prisma generate + migrate
 ```
 

@@ -27,13 +27,14 @@ module.exports = {
   overrides: [
     // React
     {
-      files: ["**/*.{js,jsx,ts,tsx}"],
-      plugins: ["react", "jsx-a11y"],
+      files: ["**/*.{js,jsx}"],
+      plugins: ["react", "jsx-a11y", "import"],
       extends: [
         "plugin:react/recommended",
         "plugin:react/jsx-runtime",
         "plugin:react-hooks/recommended",
         "plugin:jsx-a11y/recommended",
+        "plugin:import/recommended",
       ],
       settings: {
         react: {
@@ -45,7 +46,9 @@ module.exports = {
           { name: "NavLink", linkAttribute: "to" },
         ],
         "import/resolver": {
-          typescript: {},
+          node: {
+            extensions: [".js", ".jsx"],
+          },
         },
       },
       rules: {
@@ -53,37 +56,14 @@ module.exports = {
       },
     },
 
-    // Typescript
-    {
-      files: ["**/*.{ts,tsx}"],
-      plugins: ["@typescript-eslint", "import"],
-      parser: "@typescript-eslint/parser",
-      settings: {
-        "import/internal-regex": "^~/",
-        "import/resolver": {
-          node: {
-            extensions: [".ts", ".tsx"],
-          },
-          typescript: {
-            alwaysTryTypes: true,
-          },
-        },
-      },
-      extends: [
-        "plugin:@typescript-eslint/recommended",
-        "plugin:import/recommended",
-        "plugin:import/typescript",
-      ],
-    },
-
     // Node
     {
       files: [
         ".eslintrc.cjs",
-        "vite.config.{js,ts}",
-        ".graphqlrc.{js,ts}",
-        "shopify.server.{js,ts}",
-        "**/*.server.{js,ts}",
+        "vite.config.js",
+        ".graphqlrc.js",
+        "shopify.server.js",
+        "**/*.server.js",
       ],
       env: {
         node: true,
@@ -91,6 +71,6 @@ module.exports = {
     },
   ],
   globals: {
-    shopify: "readonly"
+    shopify: "readonly",
   },
 };

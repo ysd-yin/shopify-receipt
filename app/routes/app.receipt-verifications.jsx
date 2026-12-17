@@ -1,4 +1,3 @@
-import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
 import { useLoaderData, useRouteError } from "react-router";
 import { authenticate } from "../shopify.server";
 import { boundary } from "@shopify/shopify-app-react-router/server";
@@ -9,7 +8,7 @@ import prisma from "../db.server";
  * Persistence uses the local ReceiptVerification model (SQLite via Prisma).
  * Replace stub rows with Admin API + Files / metafield lookups in a later pass.
  */
-export const loader = async ({ request }: LoaderFunctionArgs) => {
+export const loader = async ({ request }) => {
   const { session } = await authenticate.admin(request);
 
   const receipts = await prisma.receiptVerification.findMany({
@@ -22,7 +21,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 export default function ReceiptVerificationsPage() {
-  const { shop, receipts } = useLoaderData<typeof loader>();
+  const { shop, receipts } = useLoaderData();
 
   return (
     <s-page heading="Receipt verifications">
@@ -71,6 +70,6 @@ export function ErrorBoundary() {
   return boundary.error(useRouteError());
 }
 
-export const headers: HeadersFunction = (headersArgs) => {
+export const headers = (headersArgs) => {
   return boundary.headers(headersArgs);
 };

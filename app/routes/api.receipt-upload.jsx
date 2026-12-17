@@ -1,4 +1,3 @@
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 
@@ -7,7 +6,7 @@ import prisma from "../db.server";
  * Extension POSTs multipart form data with network_access enabled.
  * Binary storage is out of scope — metadata only for Admin list stubs.
  */
-export const loader = async ({ request }: LoaderFunctionArgs) => {
+export const loader = async ({ request }) => {
   try {
     const { cors } = await authenticate.public.checkout(request);
     return cors(
@@ -21,17 +20,14 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   }
 };
 
-export const action = async ({ request }: ActionFunctionArgs) => {
+export const action = async ({ request }) => {
   let shop = "unknown.myshopify.com";
-  let cors:
-    | ((response: Response) => Response)
-    | ((body: unknown) => Response)
-    | null = null;
+  let cors = null;
 
   try {
     const checkout = await authenticate.public.checkout(request);
     shop = checkout.sessionToken.dest.replace(/^https:\/\//, "");
-    cors = checkout.cors as (response: Response) => Response;
+    cors = checkout.cors;
   } catch {
     if (process.env.NODE_ENV === "production") {
       return Response.json(
@@ -42,9 +38,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   }
 
   const contentType = request.headers.get("content-type") || "";
-  let orderId: string | null = null;
-  let orderName: string | null = null;
-  let fileName: string | null = null;
+  let orderId = null;
+  let orderName = null;
+  let fileName = null;
 
   if (contentType.includes("multipart/form-data")) {
     const form = await request.formData();
@@ -55,11 +51,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       fileName = file.name;
     }
   } else {
-    const body = (await request.json().catch(() => ({}))) as {
-      orderId?: string;
-      orderName?: string;
-      fileName?: string;
-    };
+    const body = await request.json().catch(() => ({}));
     orderId = body.orderId ?? null;
     orderName = body.orderName ?? null;
     fileName = body.fileName ?? null;
@@ -109,11 +101,11 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return cors ? cors(success) : success;
 };
 
-function stringOrNull(value: FormDataEntryValue | null): string | null {
+function stringOrNull(value) {
   return typeof value === "string" && value.length > 0 ? value : null;
 }
 
-function fallbackCorsHeaders(): HeadersInit {
+function fallbackCorsHeaders() {
   return {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",

@@ -75,7 +75,7 @@ Extract:
 - Existing labels and comments
 - Timeline of the issue
 - **Environment info**: Node version, pnpm version, Shopify CLI version, OS — these often drive the root cause
-- **Scope**: identify which area this issue touches (`app/routes/`, `app/shopify.server.ts`, `prisma/`, webhook handlers, etc.)
+- **Scope**: identify which area this issue touches (`app/routes/`, `app/shopify.server.js`, `prisma/`, webhook handlers, etc.)
 
 ### Step 2: Assess Version / Library Status
 
@@ -118,7 +118,7 @@ Also consider searching `Shopify/shopify-app-js` for the same terms — many tem
 
 Before diving into code, verify the reported behavior:
 - Check if the described behavior matches what the current template would produce
-- If the issue includes a code snippet or reproduction steps, trace through the relevant code paths (`app/shopify.server.ts`, `app/routes/*`, `prisma/schema.prisma`)
+- If the issue includes a code snippet or reproduction steps, trace through the relevant code paths (`app/shopify.server.js`, `app/routes/*`, `prisma/schema.prisma`)
 - If the issue references specific error messages, search for them in the template and, if absent, in `node_modules/@shopify/shopify-app-react-router` if the user reports a library-originated error
 
 This doesn't require running the app — code-level verification is sufficient.
@@ -127,7 +127,7 @@ This doesn't require running the app — code-level verification is sufficient.
 
 Based on the issue, similar issues found, and reproduction attempt, examine the template code:
 - Files and modules mentioned in the issue
-- `app/shopify.server.ts` for auth / session configuration
+- `app/shopify.server.js` for auth / session configuration
 - `app/routes/app.*` for embedded admin flows
 - `app/routes/webhooks.*` for webhook handlers
 - `prisma/schema.prisma` for session storage

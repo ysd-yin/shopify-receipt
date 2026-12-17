@@ -20,22 +20,22 @@ redirect_urls = [ "https://example.com/api/auth" ]
 [webhooks]
 api_version = "2026-10"
 
-  # Handled by: /app/routes/webhooks.app.uninstalled.tsx
+  # Handled by: /app/routes/webhooks.app.uninstalled.jsx
   [[webhooks.subscriptions]]
   uri = "/webhooks/app/uninstalled"
   topics = ["app/uninstalled"]
 
-  # Handled by: /app/routes/webhooks.app.scopes_update.tsx
+  # Handled by: /app/routes/webhooks.app.scopes_update.jsx
   [[webhooks.subscriptions]]
   topics = [ "app/scopes_update" ]
   uri = "/webhooks/app/scopes_update"
 
-  # Handled by: /app/routes/webhooks.orders.create.tsx
+  # Handled by: /app/routes/webhooks.orders.create.jsx
   [[webhooks.subscriptions]]
   topics = [ "orders/create" ]
   uri = "/webhooks/orders/create"
 
-  # Handled by: /app/routes/webhooks.orders.paid.tsx
+  # Handled by: /app/routes/webhooks.orders.paid.jsx
   [[webhooks.subscriptions]]
   topics = [ "orders/paid" ]
   uri = "/webhooks/orders/paid"

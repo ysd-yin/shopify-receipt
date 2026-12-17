@@ -1,4 +1,3 @@
-import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 
@@ -6,17 +5,12 @@ import prisma from "../db.server";
  * Stub: when an order is created (e.g. unpaid / pending manual FPS payment),
  * ensure a receipt-verification placeholder exists for admin matching.
  */
-export const action = async ({ request }: ActionFunctionArgs) => {
+export const action = async ({ request }) => {
   const { shop, topic, payload } = await authenticate.webhook(request);
 
   console.log(`Received ${topic} webhook for ${shop}`);
 
-  const order = payload as {
-    id?: number | string;
-    admin_graphql_api_id?: string;
-    name?: string;
-    financial_status?: string;
-  };
+  const order = payload;
 
   const orderId =
     order.admin_graphql_api_id ??
