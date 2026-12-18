@@ -3,9 +3,22 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
 
 import { authenticate } from "../shopify.server";
+import {
+  getShopSettingsBundle,
+  syncSettingsMetafields,
+} from "../models/settings.server";
 
 export const loader = async ({ request }) => {
-  await authenticate.admin(request);
+  const { admin, session } = await authenticate.admin(request);
+
+  // Seed Prisma defaults + app metafields so theme available_if works
+  // even before the merchant opens Settings.
+  try {
+    const bundle = await getShopSettingsBundle(session.shop);
+    await syncSettingsMetafields(admin, bundle);
+  } catch (error) {
+    console.error("settings seed/sync failed", error);
+  }
 
   // eslint-disable-next-line no-undef
   return { apiKey: process.env.SHOPIFY_API_KEY || "" };
@@ -19,7 +32,7 @@ export default function App() {
       <s-app-nav>
         <s-link href="/app">Home</s-link>
         <s-link href="/app/receipt-verifications">Receipt verifications</s-link>
-        <s-link href="/app/additional">Additional page</s-link>
+        <s-link href="/app/settings">Settings</s-link>
       </s-app-nav>
       <Outlet />
     </AppProvider>

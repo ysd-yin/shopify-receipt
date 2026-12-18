@@ -104,12 +104,13 @@ export default function Index() {
       <s-section heading="FPS / PayMe receipt flow">
         <s-paragraph>
           This app scaffolds manual receipt verification (not a Payments App).
-          Customers upload FPS / PayMe receipts on the Thank you page; merchants
-          review them under{" "}
+          Configure feature toggles and payment methods under{" "}
+          <s-link href="/app/settings">Settings</s-link>, enable the theme app
+          embed/block in Customize, and review uploads under{" "}
           <s-link href="/app/receipt-verifications">
             Receipt verifications
           </s-link>
-          . The template also keeps App Bridge / Admin GraphQL demos below.
+          .
         </s-paragraph>
       </s-section>
       <s-section heading="Get started with products">

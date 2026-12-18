@@ -51,3 +51,31 @@ model ReceiptVerification {
   @@unique([shop, orderId])
   @@index([shop, status])
 }
+
+/// Per-shop feature toggles for receipt upload surfaces.
+model ShopSettings {
+  id                   String   @id @default(cuid())
+  shop                 String   @unique
+  receiptUploadEnabled Boolean  @default(true)
+  storefrontEnabled    Boolean  @default(true)
+  showPaymentMethods   Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+/// Configurable manual payment methods (FPS / PayMe / bank transfer, etc.).
+/// Not a Payments App gateway — instructions + enable flags only.
+model PaymentMethod {
+  id           String   @id @default(cuid())
+  shop         String
+  name         String
+  type         String   @default("Other")
+  instructions String   @default("")
+  enabled      Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([shop, enabled])
+  @@index([shop, sortOrder])
+}

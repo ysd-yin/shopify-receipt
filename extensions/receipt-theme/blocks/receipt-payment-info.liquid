@@ -1,0 +1,38 @@
+{% comment %}
+  App embed: merchants enable under Theme settings → App embeds.
+  Hidden when Admin Settings storefront/receipt toggles sync false via metafield.
+{% endcomment %}
+
+{% assign receipt_settings = app.metafields.receipt.settings.value %}
+{% assign heading = block.settings.heading | default: 'Pay with FPS / PayMe' %}
+
+<div class="ysd-receipt-theme" {{ block.shopify_attributes }}>
+  <h3 class="ysd-receipt-theme__heading">{{ heading | escape }}</h3>
+  <p class="ysd-receipt-theme__body">{{ 'receipt_payment_info.body' | t }}</p>
+  {% if block.settings.show_methods %}
+    {% render 'payment-methods', settings_json: receipt_settings, show_methods: true %}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Receipt payment info",
+  "target": "body",
+  "stylesheet": "receipt-theme.css",
+  "available_if": "{{ app.metafields.receipt.storefront_enabled }}",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pay with FPS / PayMe"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_methods",
+      "label": "Show payment method list",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

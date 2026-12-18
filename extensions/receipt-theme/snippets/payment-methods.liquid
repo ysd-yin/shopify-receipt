@@ -1,0 +1,38 @@
+{% comment %}
+  Renders enabled payment methods from app-data metafield JSON.
+  Expects `settings_json` (string or parsed) and optional `show_methods`.
+{% endcomment %}
+
+{% assign receipt_settings = settings_json %}
+{% if receipt_settings == blank %}
+  {% assign receipt_settings = app.metafields.receipt.settings.value %}
+{% endif %}
+
+{% assign show_list = show_methods %}
+{% if show_list == nil %}
+  {% assign show_list = true %}
+{% endif %}
+
+{% if receipt_settings != blank and receipt_settings.showPaymentMethods == false %}
+  {% assign show_list = false %}
+{% endif %}
+
+{% if show_list and receipt_settings != blank and receipt_settings.paymentMethods != blank %}
+  <ul class="ysd-receipt-theme__list">
+    {% for method in receipt_settings.paymentMethods %}
+      <li class="ysd-receipt-theme__method">
+        <div class="ysd-receipt-theme__method-name">
+          {{ method.name }}
+          {% if method.type != blank %}
+            <span class="ysd-receipt-theme__method-type">({{ method.type }})</span>
+          {% endif %}
+        </div>
+        {% if method.instructions != blank %}
+          <p class="ysd-receipt-theme__method-instructions">{{ method.instructions | escape | newline_to_br }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% elsif show_list %}
+  <p class="ysd-receipt-theme__body ysd-receipt-theme--muted">{{ 'receipt_payment_info.empty' | t }}</p>
+{% endif %}

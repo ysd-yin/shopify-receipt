@@ -1,5 +1,9 @@
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
+import {
+  getShopSettingsBundle,
+  toPublicSettingsPayload,
+} from "../models/settings.server";
 
 /**
  * Stub upload endpoint for the Thank you checkout UI extension.
@@ -63,6 +67,17 @@ export const action = async ({ request }) => {
       { status: 400, headers: fallbackCorsHeaders() },
     );
     return cors ? cors(errorResponse) : errorResponse;
+  }
+
+  const settingsPayload = toPublicSettingsPayload(
+    await getShopSettingsBundle(shop),
+  );
+  if (!settingsPayload.receiptUploadEnabled) {
+    const disabledResponse = Response.json(
+      { error: "Receipt upload is disabled in app settings." },
+      { status: 403, headers: fallbackCorsHeaders() },
+    );
+    return cors ? cors(disabledResponse) : disabledResponse;
   }
 
   const resolvedOrderId = orderId ?? `name:${orderName}`;

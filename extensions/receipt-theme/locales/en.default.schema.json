@@ -1,0 +1,24 @@
+{
+  "receipt_payment_info": {
+    "name": "Receipt payment info",
+    "settings": {
+      "heading": {
+        "label": "Heading"
+      },
+      "show_methods": {
+        "label": "Show payment method list"
+      }
+    }
+  },
+  "payment_instructions": {
+    "name": "Payment instructions",
+    "settings": {
+      "heading": {
+        "label": "Heading"
+      },
+      "intro": {
+        "label": "Intro text"
+      }
+    }
+  }
+}

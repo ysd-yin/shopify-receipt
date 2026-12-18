@@ -12,8 +12,12 @@ This is **not** a Shopify Payments App. Arbitrary apps cannot inject a full cust
 | --- | --- |
 | React Router Shopify app template | `app/`, `shopify.app.toml`, `prisma/` |
 | Admin page: Receipt verifications | `app/routes/app.receipt-verifications.jsx` |
+| Admin page: Settings (toggles + payment methods) | `app/routes/app.settings.jsx` |
+| Settings model helpers | `app/models/settings.server.js` |
 | Thank you UI extension (DropZone upload) | `extensions/receipt-upload/` |
+| Theme app extension (app embed + app block) | `extensions/receipt-theme/` |
 | Upload API stub | `app/routes/api.receipt-upload.jsx` |
+| Public settings API | `app/routes/api.receipt-settings.jsx` |
 | Order webhooks | `app/routes/webhooks.orders.create.jsx`, `webhooks.orders.paid.jsx` |
 | Scopes + webhook subscriptions | `shopify.app.toml` |
 
@@ -79,8 +83,16 @@ orders/paid webhook ──► sync status
    ```
 
 3. Install the app on a development store when CLI prompts.
-4. In **Checkout and accounts editor**, add the **Receipt upload** block on the Thank you page.
-5. Configure a manual / custom payment instruction (or draft-order / pending flow) so orders can sit unpaid until receipt verification.
+4. Open **Settings** in the app nav — toggles + FPS/PayMe payment methods seed automatically and sync to app metafields (`$app:receipt`).
+5. **Theme (storefront):** Online Store → Themes → Customize → **App embeds** → enable **Receipt payment info**. Optionally add the **Payment instructions** app block to a product/cart/page section.
+6. **Checkout Thank you:** In **Checkout and accounts editor**, add the **Receipt upload** block on the Thank you page (still required for DropZone upload).
+7. Configure a manual / custom payment instruction (or draft-order / pending flow) so orders can sit unpaid until receipt verification.
+
+### Settings persistence
+
+- Source of truth: Prisma/SQLite (`ShopSettings`, `PaymentMethod`) — same DB pattern as `ReceiptVerification`.
+- Mirrored to app-data metafields on `currentAppInstallation` so theme Liquid can use `app.metafields.receipt.*` and `available_if`.
+- Thank you extension + upload API call `/api/receipt-settings` / respect `receiptUploadEnabled`.
 
 ### Useful scripts
 

@@ -1,0 +1,14 @@
+{
+  "receipt_payment_info": {
+    "heading": "Pay with FPS / PayMe",
+    "body": "Complete payment with one of the methods below, then upload your receipt on the Thank you page after checkout.",
+    "empty": "No payment methods are enabled right now.",
+    "disabled": "Receipt payment instructions are currently turned off."
+  },
+  "payment_instructions": {
+    "heading": "Payment instructions",
+    "body": "Use an enabled method below. After checkout, upload your receipt so we can verify payment.",
+    "empty": "No enabled payment methods.",
+    "disabled": "This block is hidden while storefront receipt features are off in the app."
+  }
+}
